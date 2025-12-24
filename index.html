@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Haevenwood</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- PixiJS canvas will be inserted here -->
+        
+        <!-- HUD Overlay -->
+        <div id="hud">
+            <!-- Top Info Bar -->
+            <div id="top-bar">
+                <div id="currency-display">
+                    <span id="silver-display">0s</span>
+                    <span id="gold-display">0g</span>
+                    <span id="diamond-display">0d</span>
+                </div>
+                <div id="xp-bar">
+                    <div id="xp-fill"></div>
+                    <span id="xp-text">0 / 5000</span>
+                </div>
+                <div id="location-display">Village</div>
+            </div>
+            
+            <!-- Bottom Bar -->
+            <div id="bottom-bar">
+                <!-- Stats Panel -->
+                <div id="stats-panel" class="hud-panel">
+                    <div class="stat-row">
+                        <span class="stat-label">Level</span>
+                        <span id="stat-level" class="stat-value">1</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">STR</span>
+                        <span id="stat-str" class="stat-value">1</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">AGI</span>
+                        <span id="stat-agi" class="stat-value">1</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">INT</span>
+                        <span id="stat-int" class="stat-value">1</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">END</span>
+                        <span id="stat-end" class="stat-value">1</span>
+                    </div>
+                </div>
+                
+                <!-- HP Orb -->
+                <div id="hp-orb" class="resource-orb">
+                    <div id="hp-fill" class="orb-fill hp-fill"></div>
+                    <div class="orb-text">
+                        <span id="hp-current">110</span>
+                    </div>
+                </div>
+                
+                <!-- Ability Bar -->
+                <div id="ability-bar">
+                    <div class="ability-slot" data-slot="0">
+                        <div class="ability-icon">1</div>
+                        <div class="ability-cooldown"></div>
+                    </div>
+                    <div class="ability-slot" data-slot="1">
+                        <div class="ability-icon">2</div>
+                        <div class="ability-cooldown"></div>
+                    </div>
+                    <div class="ability-slot" data-slot="2">
+                        <div class="ability-icon">3</div>
+                        <div class="ability-cooldown"></div>
+                    </div>
+                    <div class="ability-slot" data-slot="3">
+                        <div class="ability-icon">4</div>
+                        <div class="ability-cooldown"></div>
+                    </div>
+                    <div class="ability-slot" data-slot="4">
+                        <div class="ability-icon">5</div>
+                        <div class="ability-cooldown"></div>
+                    </div>
+                </div>
+                
+                <!-- Mana/Energy Orb (Split) -->
+                <div id="mana-energy-orb" class="resource-orb split-orb">
+                    <div class="split-container">
+                        <div class="split-half mana-half">
+                            <div id="mana-fill" class="orb-fill mana-fill"></div>
+                        </div>
+                        <div class="split-half energy-half">
+                            <div id="energy-fill" class="orb-fill energy-fill"></div>
+                        </div>
+                    </div>
+                    <div class="orb-text split-text">
+                        <span id="mana-current">110</span>
+                        <span class="orb-separator"></span>
+                        <span id="energy-current">110</span>
+                    </div>
+                </div>
+                
+                <!-- Gear Grid -->
+                <div id="gear-grid" class="hud-panel">
+                    <div class="gear-row">
+                        <div class="gear-slot" data-slot="amulet"></div>
+                        <div class="gear-slot" data-slot="helmet"></div>
+                        <div class="gear-slot" data-slot="cape"></div>
+                    </div>
+                    <div class="gear-row">
+                        <div class="gear-slot" data-slot="weapon"></div>
+                        <div class="gear-slot" data-slot="chest"></div>
+                        <div class="gear-slot" data-slot="offhand"></div>
+                    </div>
+                    <div class="gear-row">
+                        <div class="gear-slot" data-slot="ring1"></div>
+                        <div class="gear-slot" data-slot="legs"></div>
+                        <div class="gear-slot" data-slot="ring2"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Dungeon UI (hidden by default) -->
+            <div id="dungeon-ui" class="hidden">
+                <button id="leave-dungeon-btn">Leave Dungeon</button>
+                <div id="kill-counter">Kills: 0</div>
+            </div>
+        </div>
+        
+        <!-- Floating Damage Numbers Container -->
+        <div id="damage-numbers"></div>
+        
+        <!-- Notification Container -->
+        <div id="notification-container"></div>
+    </div>
+    
+    <!-- PixiJS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pixi.js/7.3.2/pixi.min.js"></script>
+    
+    <!-- Game Modules -->
+    <script type="module" src="src/main.js"></script>
+</body>
+</html>
